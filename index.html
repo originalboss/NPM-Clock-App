@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Npm App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>Time Zone</h1>
+        <h2>Time</h2>
+        <h3>Current Date</h3>
+
+    </div>
+   <script src="/node_modules/dayjs/dayjs.min.js"></script>
+   <script src="/node_modules/dayjs/plugin/timezone.js"></script>
+<script>
+    dayjs.extend(window.dayjs_plugin_timezone)
+    function displayTime(){
+        let time = document.querySelector('h2');
+        time.innerText = dayjs().format('h:mm:ss');
+        
+        let timeZone = document.querySelector('h1');
+        timeZone.innerText = window.dayjs.tz.guess()
+
+        let date = document.querySelector('h3');
+        date.innerText = dayjs().format('dddd, D MMM YYYY')
+    }
+    setInterval(displayTime, 1000);
+    console.log( window.dayjs.tz.guess(dayjs));
+</script>
+</body>
+</html>
